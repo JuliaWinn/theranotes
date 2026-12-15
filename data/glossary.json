@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "scope_note": "Editorial definitions of acronyms, shorthand and technical terms that appear in the transcripts. Definitions are reading aids, separate from the source text. Where a meaning is inferred from the surrounding messages rather than stated or standard, the entry says so. Each entry lists the exact spellings that are linked; matching is case-sensitive so that, for example, CVS (the pharmacy) and CVs (coefficients of variation) stay distinct.",
+  "categories": [
+    { "id": "regulation", "label": "Regulators and lab rules" },
+    { "id": "testing", "label": "Lab tests and measures" },
+    { "id": "theranos", "label": "Theranos devices and methods" },
+    { "id": "organizations", "label": "Companies, investors and press" },
+    { "id": "business", "label": "Business shorthand" },
+    { "id": "texting", "label": "Texting shorthand" }
+  ],
+  "terms": [
+    {
+      "id": "clia",
+      "term": "CLIA",
+      "expansion": "Clinical Laboratory Improvement Amendments",
+      "category": "regulation",
+      "definition": "The federal law and rules that set quality standards for U.S. labs testing patient samples. In these texts, “CLIA” often means Theranos’s own certified clinical lab, where patient tests were run.",
+      "match": ["CLIA"]
+    },
+    {
+      "id": "cms",
+      "term": "CMS",
+      "expansion": "Centers for Medicare & Medicaid Services",
+      "category": "regulation",
+      "definition": "The federal agency that runs Medicare and enforces CLIA, including inspections of clinical labs. Its 2015 inspection of Theranos’s lab led to sanctions in 2016.",
+      "match": ["CMS", "cms", "Cms"]
+    },
+    {
+      "id": "cap",
+      "term": "CAP",
+      "expansion": "College of American Pathologists",
+      "category": "regulation",
+      "definition": "A professional body whose lab accreditation program is an accepted alternative to inspection by government surveyors under CLIA.",
+      "match": ["CAP"]
+    },
+    {
+      "id": "fda",
+      "term": "FDA",
+      "expansion": "U.S. Food and Drug Administration",
+      "category": "regulation",
+      "definition": "The federal agency that reviews medical devices, including diagnostic tests and blood-collection devices, before they can be sold.",
+      "match": ["FDA", "fda", "Fda"]
+    },
+    {
+      "id": "ldt",
+      "term": "LDT",
+      "expansion": "laboratory-developed test",
+      "category": "regulation",
+      "definition": "A test designed and used within a single lab. At the time, the FDA generally did not review LDTs; they were overseen through CLIA lab rules instead. Theranos offered many of its tests this way.",
+      "match": ["LDT", "LDTs", "ldt", "ldts"]
+    },
+    {
+      "id": "510k",
+      "term": "510(k)",
+      "expansion": "FDA premarket notification",
+      "category": "regulation",
+      "definition": "A route to FDA clearance in which a company shows its device is substantially equivalent to one already legally on the market, called the predicate.",
+      "match": ["510k", "510K", "510ks"]
+    },
+    {
+      "id": "pma",
+      "term": "PMA",
+      "expansion": "premarket approval",
+      "category": "regulation",
+      "definition": "The FDA’s most demanding review route, used for higher-risk devices. It requires the company’s own evidence of safety and effectiveness.",
+      "match": ["PMA"]
+    },
+    {
+      "id": "pt",
+      "term": "PT",
+      "expansion": "proficiency testing",
+      "category": "regulation",
+      "definition": "A CLIA requirement in which a lab tests samples of unknown value from an outside program and is graded on how accurate its results are.",
+      "match": ["PT", "pt"]
+    },
+    {
+      "id": "aap",
+      "term": "AAP",
+      "expansion": "alternative assessment procedure",
+      "category": "regulation",
+      "definition": "A lab’s own method for checking a test’s accuracy when no outside proficiency-testing program covers it, as CLIA allows. An email in this archive refers to “AAP for PT.”",
+      "match": ["AAP"]
+    },
+    {
+      "id": "gmp",
+      "term": "GMP",
+      "expansion": "good manufacturing practice",
+      "category": "regulation",
+      "definition": "Quality rules for making medical products. Here it refers to controlled, production-grade manufacturing of Theranos devices.",
+      "match": ["GMP"]
+    },
+    {
+      "id": "sop",
+      "term": "SOP",
+      "expansion": "standard operating procedure",
+      "category": "regulation",
+      "definition": "A written, step-by-step procedure that staff are required to follow.",
+      "match": ["SOP", "SOPs"]
+    },
+    {
+      "id": "qc",
+      "term": "QC",
+      "expansion": "quality control",
+      "category": "regulation",
+      "definition": "Routine runs of samples with known values, called controls, to confirm a test is working before patient results are reported.",
+      "match": ["QC", "QCs"]
+    },
+    {
+      "id": "psc",
+      "term": "PSC",
+      "expansion": "patient service center",
+      "category": "regulation",
+      "definition": "A site where patients have blood drawn for lab tests. Many of Theranos’s centers were inside Walgreens stores.",
+      "match": ["PSC", "PSCs"]
+    },
+    {
+      "id": "nda",
+      "term": "NDA",
+      "expansion": "nondisclosure agreement",
+      "category": "business",
+      "definition": "A contract in which the parties agree to keep shared information confidential.",
+      "match": ["NDA"]
+    },
+    {
+      "id": "cda",
+      "term": "CDA",
+      "expansion": "confidential disclosure agreement",
+      "category": "business",
+      "definition": "Another name for a nondisclosure agreement.",
+      "match": ["CDA"]
+    },
+    {
+      "id": "assay",
+      "term": "assay",
+      "expansion": "lab test",
+      "category": "testing",
+      "definition": "A test that measures a specific substance in a sample, such as a hormone, a protein or a virus.",
+      "match": ["assay", "assays"]
+    },
+    {
+      "id": "cbc",
+      "term": "CBC",
+      "expansion": "complete blood count",
+      "category": "testing",
+      "definition": "A common blood test that counts red cells, white cells and platelets.",
+      "match": ["CBC"]
+    },
+    {
+      "id": "mpv",
+      "term": "MPV",
+      "expansion": "mean platelet volume",
+      "category": "testing",
+      "definition": "The average size of platelets, reported as part of a complete blood count.",
+      "match": ["mpv"]
+    },
+    {
+      "id": "tsh",
+      "term": "TSH",
+      "expansion": "thyroid-stimulating hormone",
+      "category": "testing",
+      "definition": "A common blood test of thyroid function.",
+      "match": ["TSH", "Tsh"]
+    },
+    {
+      "id": "t4",
+      "term": "fT4 and TT4",
+      "expansion": "free thyroxine and total thyroxine",
+      "category": "testing",
+      "definition": "Blood tests for thyroid hormone, often ordered with TSH.",
+      "match": ["fT4", "FT4", "TT4"]
+    },
+    {
+      "id": "tpsa",
+      "term": "tPSA",
+      "expansion": "total prostate-specific antigen",
+      "category": "testing",
+      "definition": "A blood test used in prostate cancer screening.",
+      "match": ["tPSA"]
+    },
+    {
+      "id": "hcv",
+      "term": "HCV",
+      "expansion": "hepatitis C virus",
+      "category": "testing",
+      "definition": "The virus that causes hepatitis C; here, a blood test for it.",
+      "match": ["HCV"]
+    },
+    {
+      "id": "hsv",
+      "term": "HSV",
+      "expansion": "herpes simplex virus",
+      "category": "testing",
+      "definition": "The virus that causes herpes. In 2015 the FDA cleared a Theranos test for HSV-1.",
+      "match": ["HSV"]
+    },
+    {
+      "id": "rpr",
+      "term": "RPR",
+      "expansion": "rapid plasma reagin",
+      "category": "testing",
+      "definition": "A blood test used to screen for syphilis.",
+      "match": ["RPR"]
+    },
+    {
+      "id": "sti",
+      "term": "STI",
+      "expansion": "sexually transmitted infection",
+      "category": "testing",
+      "definition": "An infection passed through sexual contact; here, tests for such infections.",
+      "match": ["STI"]
+    },
+    {
+      "id": "elisa",
+      "term": "ELISA",
+      "expansion": "enzyme-linked immunosorbent assay",
+      "category": "testing",
+      "definition": "A widely used lab method that detects proteins or antibodies by means of an enzyme reaction.",
+      "match": ["ELISA", "Elisa", "elisa"]
+    },
+    {
+      "id": "cv",
+      "term": "CV",
+      "expansion": "coefficient of variation",
+      "category": "testing",
+      "definition": "A measure of a test’s precision: how much repeated results on the same sample vary, as a percentage of their average. Lower is more precise.",
+      "match": ["CV", "CVs", "cv"]
+    },
+    {
+      "id": "sd",
+      "term": "SD",
+      "expansion": "standard deviation",
+      "category": "testing",
+      "definition": "A statistical measure of how widely results spread around their average.",
+      "match": ["SD"]
+    },
+    {
+      "id": "lis",
+      "term": "LIS",
+      "expansion": "laboratory information system",
+      "category": "testing",
+      "definition": "Software that tracks samples, test orders and results in a clinical lab.",
+      "match": ["LIS"]
+    },
+    {
+      "id": "fingerstick",
+      "term": "fingerstick",
+      "expansion": "blood sample from a finger prick",
+      "category": "testing",
+      "definition": "A few drops of blood collected by pricking a fingertip. Theranos promoted fingerstick testing as an alternative to a standard blood draw.",
+      "match": ["fingerstick", "fingersticks", "Fingerstick", "finger stick", "finger sticks"]
+    },
+    {
+      "id": "fs",
+      "term": "FS",
+      "expansion": "fingerstick",
+      "category": "testing",
+      "definition": "A blood sample from a finger prick, as in “FS nanotainers.”",
+      "inferred": true,
+      "match": ["FS"]
+    },
+    {
+      "id": "venipuncture",
+      "term": "venipuncture",
+      "expansion": "standard blood draw",
+      "category": "testing",
+      "definition": "Drawing blood from a vein with a needle, usually from the arm.",
+      "match": ["venipuncture"]
+    },
+    {
+      "id": "nanotainer",
+      "term": "Nanotainer",
+      "expansion": "Theranos blood-collection tube",
+      "category": "theranos",
+      "definition": "Theranos’s trademarked tiny tube for holding a few drops of blood, typically from a fingerstick.",
+      "match": ["nanotainer", "nanotainers", "Nanotainer", "Nanotainers"]
+    },
+    {
+      "id": "ctn",
+      "term": "CTN",
+      "expansion": "capillary tube nanotainer",
+      "category": "theranos",
+      "definition": "Theranos’s tube for collecting a fingerstick blood sample. The texts discuss getting FDA clearance for it.",
+      "match": ["CTN", "CTNs", "ctn", "ctns"]
+    },
+    {
+      "id": "minilab",
+      "term": "miniLab",
+      "expansion": "Theranos testing device",
+      "category": "theranos",
+      "definition": "Theranos’s later-generation device, intended to run many kinds of tests in one compact unit. Sometimes abbreviated ML.",
+      "match": ["minilab", "minilabs", "Minilabs", "Minlabs", "ML"]
+    },
+    {
+      "id": "edison",
+      "term": "Edison",
+      "expansion": "Theranos testing device",
+      "category": "theranos",
+      "definition": "Theranos’s earlier blood-testing device, which preceded the miniLab.",
+      "match": ["Edisons"]
+    },
+    {
+      "id": "cart",
+      "term": "cart",
+      "expansion": "cartridge",
+      "category": "theranos",
+      "definition": "The single-use unit that holds a sample and the chemicals for a test run on a Theranos device.",
+      "inferred": true,
+      "match": ["cart"]
+    },
+    {
+      "id": "advia",
+      "term": "ADVIA",
+      "expansion": "Siemens lab analyzer",
+      "category": "theranos",
+      "definition": "A line of commercial lab analyzers made by Siemens. Trial evidence showed Theranos ran many patient tests on modified ADVIA machines rather than on its own devices.",
+      "match": ["advia"]
+    },
+    {
+      "id": "walgreens",
+      "term": "Wag",
+      "expansion": "Walgreens",
+      "category": "organizations",
+      "definition": "The pharmacy chain that hosted Theranos wellness centers in its stores from 2013. “WAG” is Walgreens’ stock ticker.",
+      "match": ["wag", "Wag", "WAg"]
+    },
+    {
+      "id": "safeway",
+      "term": "SWY",
+      "expansion": "Safeway",
+      "category": "organizations",
+      "definition": "The supermarket chain, which had a Theranos partnership and built in-store clinics for testing. SWY was its stock ticker.",
+      "match": ["SWY", "swy"]
+    },
+    {
+      "id": "cvs",
+      "term": "CVS",
+      "expansion": "CVS pharmacy chain",
+      "category": "organizations",
+      "definition": "The U.S. pharmacy chain. Not to be confused with CVs, coefficients of variation.",
+      "match": ["CVS", "cvs"]
+    },
+    {
+      "id": "quest",
+      "term": "Quest",
+      "expansion": "Quest Diagnostics",
+      "category": "organizations",
+      "definition": "One of the two largest U.S. commercial lab companies, which Theranos saw as a main rival.",
+      "match": ["quest", "Quest"]
+    },
+    {
+      "id": "labcorp",
+      "term": "LabCorp",
+      "expansion": "Laboratory Corporation of America",
+      "category": "organizations",
+      "definition": "One of the two largest U.S. commercial lab companies, which Theranos saw as a main rival.",
+      "match": ["LabCorp", "Labcorp", "lab corp"]
+    },
+    {
+      "id": "bcbs",
+      "term": "BCBS",
+      "expansion": "Blue Cross Blue Shield",
+      "category": "organizations",
+      "definition": "A national federation of health insurance companies.",
+      "match": ["BCBS"]
+    },
+    {
+      "id": "dfj",
+      "term": "DFJ",
+      "expansion": "Draper Fisher Jurvetson",
+      "category": "organizations",
+      "definition": "A venture capital firm. Its co-founder Tim Draper was one of Theranos’s earliest investors.",
+      "match": ["DFJ"]
+    },
+    {
+      "id": "qad",
+      "term": "QAD",
+      "expansion": "QAD Inc.",
+      "category": "organizations",
+      "definition": "A company that sells ERP software to manufacturers.",
+      "match": ["QAD"]
+    },
+    {
+      "id": "wsj",
+      "term": "WSJ",
+      "expansion": "The Wall Street Journal",
+      "category": "organizations",
+      "definition": "The newspaper whose reporting by John Carreyrou, beginning in October 2015, exposed problems at Theranos.",
+      "match": ["WSJ"]
+    },
+    {
+      "id": "nyt",
+      "term": "NYT",
+      "expansion": "The New York Times",
+      "category": "organizations",
+      "definition": "The newspaper.",
+      "match": ["NYT"]
+    },
+    {
+      "id": "jc",
+      "term": "JC",
+      "expansion": "John Carreyrou",
+      "category": "organizations",
+      "definition": "The Wall Street Journal reporter whose 2015 investigation exposed problems at Theranos. The initials appear in texts from July to October 2015 about his reporting and sources.",
+      "inferred": true,
+      "match": ["JC"]
+    },
+    {
+      "id": "az",
+      "term": "AZ",
+      "expansion": "Arizona",
+      "category": "organizations",
+      "definition": "The state where most of Theranos’s Walgreens wellness centers were located, largely around Phoenix.",
+      "match": ["Az", "az"]
+    },
+    {
+      "id": "phx",
+      "term": "PHX",
+      "expansion": "Phoenix",
+      "category": "organizations",
+      "definition": "Phoenix, Arizona, the center of Theranos’s retail testing rollout.",
+      "match": ["PHX"]
+    },
+    {
+      "id": "erp",
+      "term": "ERP",
+      "expansion": "enterprise resource planning",
+      "category": "business",
+      "definition": "Business software for managing manufacturing, inventory, purchasing and accounting, such as products from Oracle and SAP.",
+      "match": ["ERP"]
+    },
+    {
+      "id": "d2c",
+      "term": "D2C",
+      "expansion": "direct to consumer",
+      "category": "business",
+      "definition": "Selling to consumers directly, rather than through doctors, hospitals or insurers.",
+      "match": ["D2c", "d2c"]
+    },
+    {
+      "id": "rx",
+      "term": "RX",
+      "expansion": "prescription",
+      "category": "business",
+      "definition": "“RX only” describes a product that can be sold or used only on a clinician’s order.",
+      "match": ["RX"]
+    },
+    {
+      "id": "fmv",
+      "term": "FMV",
+      "expansion": "fair market value",
+      "category": "business",
+      "definition": "The price an asset would fetch between a willing buyer and seller, often set by a third-party appraisal.",
+      "match": ["FMV"]
+    },
+    {
+      "id": "bod",
+      "term": "BOD",
+      "expansion": "board of directors",
+      "category": "business",
+      "definition": "The company’s governing board, as in a “bod deck” of slides prepared for a board meeting.",
+      "match": ["bod"]
+    },
+    {
+      "id": "cmo",
+      "term": "CMO",
+      "expansion": "chief medical officer",
+      "category": "business",
+      "definition": "The senior executive responsible for medical matters at a company or insurer.",
+      "match": ["CMO"]
+    },
+    {
+      "id": "pr",
+      "term": "PR",
+      "expansion": "public relations",
+      "category": "business",
+      "definition": "Managing a company’s reputation and its dealings with the press.",
+      "match": ["PR"]
+    },
+    {
+      "id": "lt",
+      "term": "LT",
+      "expansion": "long-term",
+      "category": "business",
+      "definition": "Taking a long time to pay off, as in “a LT effort.”",
+      "inferred": true,
+      "match": ["LT"]
+    },
+    {
+      "id": "gd",
+      "term": "GD",
+      "expansion": "Glassdoor",
+      "category": "business",
+      "definition": "Probably Glassdoor, the website where employees post anonymous reviews of employers. The message refers to “the GD review” and calls the review false.",
+      "inferred": true,
+      "match": ["GD"]
+    },
+    {
+      "id": "agtg",
+      "term": "AGTG",
+      "expansion": "All Glory To God",
+      "category": "texting",
+      "definition": "Spelled out in the messages themselves on June 22, 2011.",
+      "match": ["AGTG"]
+    },
+    {
+      "id": "bc",
+      "term": "BC",
+      "expansion": "because",
+      "category": "texting",
+      "definition": "Texting shorthand for “because.”",
+      "match": ["BC"]
+    },
+    {
+      "id": "nmw",
+      "term": "nmw",
+      "expansion": "no matter what",
+      "category": "texting",
+      "definition": "Texting shorthand, as in “get FS live nmw.”",
+      "inferred": true,
+      "match": ["nmw"]
+    }
+  ]
+}

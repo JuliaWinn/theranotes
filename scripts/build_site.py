@@ -50,6 +50,7 @@ def run():
                 "import-report.json",
                 "page-review.csv",
                 "emails.json",
+                "glossary.json",
             )
         }
     )

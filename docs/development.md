@@ -8,6 +8,10 @@ The build reads `data/conversations.json` as the reviewed conversation index. Co
 
 The image cache uses the public PDF checksum, page count, Poppler version, Pillow version, resolution, and encoding settings. It lives in `.cache/`; generated page images live in `exhibits/pages/`. Both can be regenerated.
 
+## Glossary
+
+`data/glossary.json` lists each term's definition and the exact spellings to link. `scripts/glossary.py` does the matching, and `npm run check` fails if a listed spelling no longer occurs in any transcript or appears under two terms. To add a term, add an entry with the spellings as they are written in the source, then check every match in context before publishing. The site validator still compares each message's visible text with the reviewed data, so a glossary link cannot alter a transcript.
+
 ## Browser code
 
 `reader-data.js` initializes the reviewed dataset and shared indexes. `analytics.js` defines production-only GoatCounter tracking. `discovery.js` handles the homepage feed, search state, and legacy fragment redirects. `reader.js` renders search results and browse dialogs, binds controls, and starts the homepage.

@@ -170,7 +170,7 @@ def run():
         )
     for key, value in json.loads((ROOT / "data/discovery.json").read_text()).items():
         assert embedded[key] == value
-    expected = 5 + len(conversations) + len(threads) + 7
+    expected = 6 + len(conversations) + len(threads) + 7
     assert len(pages) == expected
     assert f"Sitemap: {ORIGIN}/sitemap.xml" in (DIST / "robots.txt").read_text()
     assert "Disallow: /" not in (DIST / "robots.txt").read_text()

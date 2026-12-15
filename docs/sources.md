@@ -6,6 +6,10 @@ The transcripts retain spelling, typos, uncertainty notes, redactions, and blank
 
 Text timestamps are copied as printed and presumed UTC. No local-time conversion is applied. Email timestamps retain the printed timezone where stated. A new text conversation begins after a gap of three hours or more. Titles, descriptions, highlights, and topic tags are editorial navigation aids, separate from the source text.
 
+## Glossary
+
+`data/glossary.json` defines acronyms and shorthand that appear in the transcripts. On exchange pages, matching words link to their definitions; the transcribed text is unchanged. Matching is exact and case-sensitive against each entry's listed spellings, so CVS (the pharmacy) and CVs (coefficients of variation) stay distinct. Entries marked `inferred` are readings from the surrounding messages rather than standard or stated meanings, and the site labels them. Leave a term out rather than guess: if a meaning cannot be supported from the sources or standard usage, do not add it.
+
 ## Public copies and checksums
 
 `exhibits/reader-sources.json` is the build's authoritative selection of public PDFs. Its checksums describe the exact distributed files. `exhibits/manifest.json` retains the earlier text-source inventory, including original-source provenance; its original-file checksum must not be confused with the checksum of an edited public copy.

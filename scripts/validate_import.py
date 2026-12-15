@@ -7,6 +7,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from glossary import validate as validate_glossary
 from sources import load_sources
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -128,6 +129,11 @@ def run():
         print(
             f"PASS: {len(threads)} email exchanges; full bodies, source pages, quote anchors, figures."
         )
+    email_texts = [x["text"] for t in read("emails.json")["threads"] for x in t["messages"]]
+    _, glossary_terms = validate_glossary([x["text"] for x in m] + email_texts)
+    print(
+        f"PASS: {glossary_terms} glossary terms; every listed spelling occurs in the transcripts."
+    )
     omitted = [msg for msg in m if msg["record"] == "Holmes_iPhone_iMessage-MMS-SMS_043153"]
     assert len(omitted) == 1 and "[BANK PIN OMITTED]" in omitted[0]["text"]
     print(
