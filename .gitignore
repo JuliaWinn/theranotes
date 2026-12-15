@@ -29,6 +29,7 @@
 !/data/email-assets/EMAIL-1675-plot-3.webp
 !/data/email-assets/EMAIL-1675-plots-1-2.webp
 !/data/emails.json
+!/data/glossary.json
 !/data/highlights.json
 !/data/import-report.json
 !/data/messages.json
@@ -77,6 +78,7 @@
 !/scripts/check_clean_build.py
 !/scripts/check_seo_http.py
 !/scripts/export_repository.py
+!/scripts/glossary.py
 !/scripts/seo.py
 !/scripts/sources.py
 !/scripts/validate_import.py
@@ -94,5 +96,6 @@
 !/tests/analytics.test.cjs
 !/tests/reader.test.cjs
 !/tests/test_export.py
+!/tests/test_glossary.py
 !/tests/test_sources.py
 !/wrangler.jsonc

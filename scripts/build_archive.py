@@ -8,6 +8,8 @@ from datetime import datetime
 from html import escape as e
 from pathlib import Path
 
+from glossary import Glossary
+from glossary import load as load_glossary
 from seo import ORIGIN, SEARCH_TITLES, archive_nav, email_path, metadata, text_path, topic_path
 
 from assets import write_asset
@@ -43,6 +45,8 @@ def build_archive(dist, sources):
     threads = sorted(emails["threads"], key=lambda t: (t["date_start"], t["id"]))
     themes = {t["id"]: t for t in discovery["themes"]}
     source_map = {s["id"]: s for s in sources}
+    glossary = Glossary(load_glossary())
+    uses = defaultdict(list)  # term id -> [(exchange title, link to first use)]
     (dist / "assets").mkdir(exist_ok=True)
     css_path = write_asset(dist, "archive.css", (SCRIPTS / "archive.css").read_text())
     js_path = write_asset(
@@ -119,14 +123,34 @@ def build_archive(dist, sources):
             + "</ul>"
         )
 
+    def terms_section(used, noun):
+        if not used:
+            return ""
+        entries = "".join(
+            f'<dt id="term-{i}">{glossary.heading_html(i)}</dt><dd>{glossary.definition_html(i)}</dd>'
+            for i in sorted(used, key=glossary.sort_key)
+        )
+        return (
+            f'<section class="terms" aria-labelledby="terms-heading"><h2 id="terms-heading">Terms in this {noun}</h2>'
+            '<p class="scope">Editorial definitions of acronyms and shorthand linked in the text above. '
+            '<a href="/glossary/">Full glossary</a>.</p>'
+            f'<dl class="glossary">{entries}</dl></section>'
+        )
+
     share = '<div class="share"><button class="copy-link" data-copy-link hidden>Copy page link</button><span data-copy-status role="status" aria-live="polite"></span></div>'
 
     for n, c in enumerate(conversations):
         path = text_path(c["id"])
         rows = []
+        used = []
         for i in c["messages"]:
             m = messages[i]
             ident = "record-" + m["record"]
+            text_html, terms = glossary.annotate(m["text"])
+            for term in terms:
+                if term not in used:
+                    used.append(term)
+                    uses[term].append((c["title"], f"{path}#{ident}", "text"))
             refs = " · ".join(
                 pdf_link(s["exhibit"], [s["page"]]) + f" · {e(s['bates'])}" for s in m["sources"]
             )
@@ -138,7 +162,7 @@ def build_archive(dist, sources):
             rows.append(
                 f'<li class="message {"holmes" if m["sender"] == "Elizabeth Holmes" else "balwani"}" id="{e(ident)}">'
                 f'<div class="message-head"><strong>{e(m["sender"])}</strong><time datetime="{e(m["datetime_iso"])}">{e(m["datetime_raw"])} · presumed UTC</time></div>'
-                f'<p class="message-body">{e(m["text"] or "[No message text printed]")}</p>{note}'
+                f'<p class="message-body">{text_html or "[No message text printed]"}</p>{note}'
                 f"<details><summary>Source &amp; record details</summary><p>To: {e(m['recipient'] or '[Not printed]')}</p>"
                 f"<p>{refs}</p><p>{e(m['record'])}</p>"
                 + (f"<p>Attachments: {e(m['attachments'])}</p>" if m["attachments"] else "")
@@ -155,7 +179,8 @@ def build_archive(dist, sources):
             f'<p class="eyebrow">Holmes–Balwani text messages · {dates(c["start"], c["end"])}</p>'
             f'<h1>{e(c["title"])}</h1><p class="lede">{e(c["description"])}</p>{tags(c["tags"])}'
             f'<p class="scope">{len(c["messages"])} {"message" if len(c["messages"]) == 1 else "messages"} from selected court exhibits. Gaps may remain. <a href="/about/">Sources &amp; reading notes</a>.</p>{share}'
-            f'<ol class="message-list">{"".join(rows)}</ol><h2>Original court exhibits</h2>{source_list(c["sources"])}'
+            f'<ol class="message-list">{"".join(rows)}</ol>{terms_section(used, "exchange")}'
+            f"<h2>Original court exhibits</h2>{source_list(c['sources'])}"
             f'<nav class="next" aria-label="Adjacent conversations">{"".join(neighbors)}</nav>'
         )
         page(
@@ -172,7 +197,13 @@ def build_archive(dist, sources):
     for t in threads:
         path = email_path(t["id"])
         rows = []
+        used = []
         for m in t["messages"]:
+            text_html, terms = glossary.annotate(m["text"])
+            for term in terms:
+                if term not in used:
+                    used.append(term)
+                    uses[term].append((t["title"], f"{path}#{m['id']}", "email"))
             figures = []
             for f in m.get("embedded_figures", []):
                 from PIL import Image
@@ -205,7 +236,7 @@ def build_archive(dist, sources):
                 f'<li><article class="email" id="{e(m["id"])}"><h2>{e(m["sender"])}</h2><div class="envelope">'
                 + "".join(f"<p>{e(line)}</p>" for line in envelope)
                 + "</div>"
-                + f'<div class="email-body">{e(m["text"])}</div>'
+                + f'<div class="email-body">{text_html}</div>'
                 + "".join(figures)
                 + "".join(f'<p class="scope">{e(note)}</p>' for note in notes)
                 + f"<details><summary>Original source pages</summary>{pdf_link(m['source_id'], m['source_pages'])}"
@@ -220,6 +251,7 @@ def build_archive(dist, sources):
             + '<ol class="email-list">'
             + "".join(rows)
             + "</ol>"
+            + terms_section(used, "exchange")
             + f"<h2>Original court exhibits</h2>{source_list([s['id'] for s in t['sources']])}"
             + f"<details><summary>About this transcription</summary><p>{e(emails['scope_note'])}</p></details>"
             + "<h2>Related email exchanges</h2>"
@@ -307,6 +339,41 @@ def build_archive(dist, sources):
         [("Theranotes", "/"), ("Topics", "/topics/")],
         "CollectionPage",
     )
+    sections = []
+    for category, label in glossary.categories.items():
+        ids = sorted(
+            (t["id"] for t in glossary.data["terms"] if t["category"] == category),
+            key=glossary.sort_key,
+        )
+        entries = []
+        for i in ids:
+            spellings = ", ".join(glossary.terms[i]["match"])
+            places = "".join(
+                f'<li><a href="{e(link)}">{e(title)}</a> <small>{kind}</small></li>'
+                for title, link, kind in uses[i]
+            )
+            entries.append(
+                f'<dt id="term-{i}">{glossary.heading_html(i)}</dt><dd><p>{glossary.definition_html(i)}</p>'
+                f"<details><summary>Appears in {len(uses[i])} exchange{'s' if len(uses[i]) != 1 else ''}</summary>"
+                f'<p class="term-spellings">Linked as written: {e(spellings)}</p><ul>{places}</ul></details></dd>'
+            )
+        sections.append(
+            f'<section id="{category}"><h2>{e(label)}</h2><dl class="glossary">{"".join(entries)}</dl></section>'
+        )
+    page(
+        "/glossary/",
+        "Glossary of Theranos Acronyms & Terms in the Texts | Theranotes",
+        "What CLIA, CTN, LDT, Wag, PT and other acronyms and shorthand mean in the Elizabeth Holmes and Sunny Balwani texts and Theranos trial emails.",
+        '<h1>Glossary of acronyms &amp; terms</h1><p class="lede">Plain-language definitions of the acronyms, shorthand and lab terms in the texts and emails. '
+        "In each exchange, these words are linked to their definitions.</p>"
+        f'<p class="scope">{e(glossary.data["scope_note"])} Terms whose meaning is unclear from the sources are left undefined.</p>'
+        '<nav class="year-nav" aria-label="Jump to category">'
+        + "".join(f'<a href="#{c}">{e(label)}</a>' for c, label in glossary.categories.items())
+        + "</nav>"
+        + "".join(sections),
+        [("Theranotes", "/"), ("Glossary", "/glossary/")],
+        "DefinedTermSet",
+    )
     page(
         "/about/",
         "About Theranotes: Sources & Transcription Method",
@@ -317,6 +384,7 @@ def build_archive(dist, sources):
         "The texts combine Trial Exhibits 5387A–I and additional public docket exhibits from <i>United States v. Holmes</i> and <i>United States v. Balwani</i>.</p>"
         "<p>These sources contain excerpts of iPhone and Skype records, not a complete message history. A gap is not evidence that no messages were exchanged. The emails are a curated selection, not a complete mailbox.</p>"
         "<h2>How to read the transcripts</h2><p>Spelling and typos are retained. Redactions and blank-message markers are identified in the text. Uncertain readings carry notes alongside the affected message. Check the cited PDF for the original.</p>"
+        '<p>Acronyms and shorthand are linked to an editorial <a href="/glossary/">glossary</a>. Meanings inferred from context, rather than standard or stated in the source, are labelled. The links do not change the transcribed text.</p>'
         "<p>Text timestamps are copied as printed and presumed UTC; no local-time conversion is applied. Email timestamps retain the printed timezone where stated, and no timezone is inferred where it is missing.</p>"
         "<p>A new text conversation begins after a gap of three hours or more. Titles, summaries, and topic tags are editorial navigation aids, separate from the source text. Tags apply to an exchange as a whole.</p>"
         "<p>Repeated record IDs across exhibits appear once, with every source retained. Different IDs with identical text remain separate. Where scans overlap, the clearer checked transcription is used.</p>"
@@ -324,7 +392,7 @@ def build_archive(dist, sources):
         "<h2>Citing an exchange</h2><p>Use the conversation or email page URL, its date, and the source exhibit and page number. Each message also has a permanent link under its source details. Page titles may be revised; the identifiers in the URLs stay stable.</p>"
         "<h2>Original evidence</h2>"
         + source_list(source_map)
-        + '<h2>Download the reviewed data</h2><ul><li><a href="/data/messages.json">Text transcript JSON</a></li><li><a href="/data/emails.json">Email transcript JSON</a></li><li><a href="/data/page-review.csv">Page-by-page row audit</a></li><li><a href="/exhibits/manifest.json">Text source URLs and checksums</a></li></ul>',
+        + '<h2>Download the reviewed data</h2><ul><li><a href="/data/messages.json">Text transcript JSON</a></li><li><a href="/data/emails.json">Email transcript JSON</a></li><li><a href="/data/glossary.json">Glossary JSON</a></li><li><a href="/data/page-review.csv">Page-by-page row audit</a></li><li><a href="/exhibits/manifest.json">Text source URLs and checksums</a></li></ul>',
         [("Theranotes", "/"), ("About & sources", "/about/")],
         "AboutPage",
     )

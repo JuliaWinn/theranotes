@@ -25,7 +25,7 @@ The first build renders the selected public PDFs into WebP page images. Later bu
 
 ## How it works
 
-- `data/` contains the reviewed transcripts, editorial groupings, and page-count audit.
+- `data/` contains the reviewed transcripts, editorial groupings, glossary, and page-count audit.
 - `exhibits/reader-sources.json` selects the 25 public PDFs, with checksums of the copies used by the build.
 - `src/` contains the homepage HTML, CSS, and browser JavaScript.
 - `scripts/` builds the site and checks source coverage, transcripts, metadata, and links.

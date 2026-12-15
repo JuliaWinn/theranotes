@@ -247,6 +247,92 @@ main {
   outline: 3px solid var(--yellow);
   outline-offset: 4px;
 }
+.term {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  cursor: help;
+}
+.term:hover {
+  text-decoration-style: solid;
+}
+.holmes .term:focus-visible {
+  outline-color: #fff;
+}
+.term-card {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 18%);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.term-card p {
+  margin: 0 0 8px;
+}
+.term-card a {
+  font-size: 13px;
+}
+.term-card:focus {
+  outline: none;
+}
+.term-card:focus-visible {
+  outline: 3px solid var(--link);
+}
+dfn {
+  font-style: normal;
+  font-weight: 700;
+}
+.term-expansion {
+  color: var(--muted);
+}
+.term-expansion::before {
+  content: '— ';
+}
+.term-inferred {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+.glossary {
+  margin: 0;
+  padding: 0;
+}
+.glossary dt {
+  margin-top: 18px;
+}
+.glossary dd {
+  margin: 4px 0 0;
+}
+.glossary dd p {
+  margin: 4px 0;
+}
+.glossary dd ul {
+  margin: 6px 0;
+  padding-left: 20px;
+  font-size: 14px;
+}
+.glossary small,
+.term-spellings {
+  color: var(--muted);
+  font-size: 12px;
+}
+.glossary dt:target {
+  background: var(--yellow);
+  color: #16181d;
+  border-radius: 4px;
+}
+.glossary dt:target .term-expansion {
+  color: inherit;
+}
 .message details {
   max-width: 92%;
   padding: 5px 10px;
@@ -451,5 +537,8 @@ summary {
   }
   .message details {
     color: #444;
+  }
+  .term {
+    text-decoration: none;
   }
 }

@@ -125,7 +125,7 @@ def archive_nav():
     return (
         '<nav class="archive-nav" aria-label="Archive">'
         '<a href="/texts/">All texts</a><a href="/emails/">Emails</a>'
-        '<a href="/topics/">Topics</a><a href="/about/">About &amp; sources</a></nav>'
+        '<a href="/topics/">Topics</a><a href="/glossary/">Glossary</a><a href="/about/">About &amp; sources</a></nav>'
     )
 
 
